@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="container">
+    <h2>Teams</h2>
+    {% for team in teams %}
+      <div class="team">
+        <img class="team-image" src="{{ url_for('static', filename='images/' + team.image) }}" alt="{{ team.name }}">
+        <p><strong>{{ team.name }}</strong> — {{ team.sport }}</p>
+        <p>{{ team.stadium }}</p>
+      </div>
+      <hr>
+    {% endfor %}
+  </div>
+{% endblock %}
