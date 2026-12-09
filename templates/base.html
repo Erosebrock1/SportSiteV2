@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -7,13 +6,13 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <h1>Local Sports</h1>
+
+  <h1><a href="{{ url_for('home') }}" style="color: inherit; text-decoration: none;">Local Sports</a></h1>
 
   {% block content %}
   {% endblock %}
 
   <div class="navigation">
-    <a href="{{ url_for('home') }}"><p>Home</p></a>
     <a href="{{ url_for('teamsPage') }}"><p>Teams</p></a>
   </div>
 </body>

@@ -2,6 +2,29 @@
 
 {% block content %}
   <div class="container">
+    <h2>Add a Team</h2>
+    <form method="POST" action="{{ url_for('teamsPage') }}" enctype="multipart/form-data">
+      <p>
+        <label>Team Name:</label><br>
+        <input type="text" name="name" required>
+      </p>
+      <p>
+        <label>Sport:</label><br>
+        <input type="text" name="sport" required>
+      </p>
+      <p>
+        <label>Stadium:</label><br>
+        <input type="text" name="stadium" required>
+      </p>
+      <p>
+        <label>Team Logo:</label><br>
+        <input type="file" name="logo" accept="image/*">
+      </p>
+      <button type="submit">Add Team</button>
+    </form>
+
+    <hr>
+
     <h2>Teams</h2>
     {% for team in teams %}
       <div class="team">
