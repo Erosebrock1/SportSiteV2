@@ -1,19 +1,26 @@
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Local Sports</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Sports</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <h1>
+      <a
+        href="{{ url_for('home') }}"
+        style="color: inherit; text-decoration: none"
+        >Local Sports</a
+      >
+    </h1>
 
-  <h1><a href="{{ url_for('home') }}" style="color: inherit; text-decoration: none;">Local Sports</a></h1>
+    {% block content %} {% endblock %}
 
-  {% block content %}
-  {% endblock %}
-
-  <div class="navigation">
-    <a href="{{ url_for('teamsPage') }}"><p>Teams</p></a>
-  </div>
-</body>
+    <div class="navigation">
+      <a href="{{ url_for('teamsPage') }}"><p>Teams</p></a>
+    </div>
+  </body>
 </html>

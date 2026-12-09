@@ -1,0 +1,37 @@
+{% extends "base.html" %} {% block content %}
+
+<h2>Admin Profiles</h2>
+
+
+
+<table>
+  <tr>
+    <th>id</th>
+    <th>name</th>
+    <th>sport</th>
+    <th>stadium</th>
+    <th>image</th>
+    <th>created_at</th>
+  </tr>
+
+  {% for profile in profiles %}
+
+  <tr>
+    <td>{{ profile.id }}</td>
+    <td>{{ profile.name }}</td>
+    <td>{{ profile.sport }}</td>
+    <td>{{ profile.stadium }}</td>
+    <td>
+      <img
+        src="{{ url_for('static', filename='images/' + profile.image) }}"
+        alt="{{ profile.name }}"
+        width="100"
+      />
+    </td>
+    <td>{{ profile.created_at }}</td>
+  </tr>
+
+  {% endfor %}
+</table>
+
+{% endblock content %}
