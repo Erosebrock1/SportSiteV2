@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+  <h2>Admin Teams</h2>
+
+  <p>
+    <a href="{{ url_for('admin_teams_append_comments') }}"><button>Append Comments</button></a>
+  </p>
+
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Sport</th>
+      <th>Stadium</th>
+      <th>Image</th>
+      <th>Comments</th>
+      <th>Created</th>
+      <th>Edit</th>
+      <th>Delete</th>
+    </tr>
+    {% for team in teams %}
+    <tr>
+      <td>{{ team.id }}</td>
+      <td>{{ team.name }}</td>
+      <td>{{ team.sport }}</td>
+      <td>{{ team.stadium }}</td>
+      <td>
+        <img src="{{ url_for('static', filename='images/' + team.image) }}" alt="{{ team.name }}" width="80">
+      </td>
+      <td>{{ team.comments }}</td>
+      <td>{{ team.created_at }}</td>
+      <td>
+        <a href="{{ url_for('admin_teams_edit') }}?teamId={{ team.id }}"><button>Edit</button></a>
+      </td>
+      <td>
+        <form method="POST" action="{{ url_for('admin_teams_delete_button') }}">
+          <input type="hidden" name="teamId" value="{{ team.id }}">
+          <button type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

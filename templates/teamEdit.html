@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+  <h2>Edit Team</h2>
+
+  <form method="POST" action="{{ url_for('admin_teams_edit') }}">
+    <input type="hidden" name="teamId" value="{{ team.id }}">
+
+    <div>
+      <label for="name">Team Name:</label><br>
+      <input type="text" name="name" id="name" required value="{{ team.name }}">
+    </div>
+
+    <div>
+      <label for="sport">Sport:</label><br>
+      <input type="text" name="sport" id="sport" required value="{{ team.sport }}">
+    </div>
+
+    <div>
+      <label for="stadium">Stadium:</label><br>
+      <input type="text" name="stadium" id="stadium" required value="{{ team.stadium }}">
+    </div>
+
+    <div>
+      <label for="comments">Comments:</label><br>
+      <textarea name="comments" id="comments" rows="4">{{ team.comments }}</textarea>
+    </div>
+
+    <button type="submit">Save Team</button>
+  </form>
+
+  <p><a href="{{ url_for('admin_teams') }}">Back to Admin</a></p>
+</div>
+{% endblock %}
